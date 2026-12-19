@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Calculator, CheckCircle2, Quote, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calculator, CheckCircle2, Quote, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 import { CONTACT, FAQS, HOME_FOOTER_SERVICES, TESTIMONIALS } from "@/lib/site-data";
 import { calculateEmi } from "@/lib/emi-calculator";
+import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/marks-logo.asset.json";
 import qrAsset from "@/assets/whatsapp-qr.asset.json";
 
@@ -191,6 +192,16 @@ function TrustBar() {
 }
 
 function ServicesGrid() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeService = HOME_FOOTER_SERVICES[activeIndex];
+  const serviceCount = HOME_FOOTER_SERVICES.length;
+
+  if (!activeService || serviceCount === 0) return null;
+
+  const moveTo = (index: number) => {
+    setActiveIndex((index + serviceCount) % serviceCount);
+  };
+
   return (
     <section id="services" className="bg-background py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
@@ -201,24 +212,88 @@ function ServicesGrid() {
           </div>
           <Link to="/services" className="text-sm font-medium text-foreground underline-offset-4 hover:underline">All services →</Link>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 md:grid-cols-3">
-          {HOME_FOOTER_SERVICES.map((s) => (
+        <div className="mt-10 sm:mt-14">
+          <div className="relative mx-auto h-[280px] w-full max-w-5xl overflow-hidden sm:h-[390px]" aria-label="Service flash cards">
+            {HOME_FOOTER_SERVICES.map((service, index) => {
+              const distance = (index - activeIndex + serviceCount) % serviceCount;
+              const offset = distance > serviceCount / 2 ? distance - serviceCount : distance;
+              if (Math.abs(offset) > 2) return null;
+
+              const positionClass = offset === 0
+                ? "left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2"
+                : offset === -1
+                  ? "left-[calc(50%_-_130px)] top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 -rotate-6 scale-90 sm:left-[calc(50%_-_235px)]"
+                  : offset === 1
+                    ? "left-[calc(50%_+_130px)] top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rotate-6 scale-90 sm:left-[calc(50%_+_235px)]"
+                    : offset === -2
+                      ? "left-[calc(50%_-_220px)] top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 -rotate-12 scale-[0.78] opacity-70 sm:left-[calc(50%_-_390px)]"
+                      : "left-[calc(50%_+_220px)] top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rotate-12 scale-[0.78] opacity-70 sm:left-[calc(50%_+_390px)]";
+              const isActive = offset === 0;
+
+              return (
+                <Button
+                  key={service.slug}
+                  type="button"
+                  variant={isActive ? "default" : "outline"}
+                  aria-label={`Select ${service.title}`}
+                  aria-pressed={isActive}
+                  onClick={() => moveTo(index)}
+                  className={`absolute flex h-[232px] w-[min(70vw,350px)] flex-col items-stretch justify-between whitespace-normal rounded-xl border border-border p-5 text-left shadow-[var(--shadow-card)] transition-[transform,opacity,background-color] duration-500 sm:h-[320px] sm:p-8 ${positionClass} ${isActive ? "bg-primary text-primary-foreground" : "bg-beige text-foreground hover:bg-secondary"}`}
+                >
+                  <div className="flex w-full items-center justify-between text-[10px] uppercase tracking-[0.18em] opacity-75 sm:text-xs">
+                    <span>MARKS · SERVICE</span>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  </div>
+                  <div className="flex flex-1 items-center justify-center">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-full border border-current/20 bg-background/10 sm:h-28 sm:w-28">
+                      <ServiceIcon name={service.icon} className="h-10 w-10 text-accent sm:h-14 sm:w-14" />
+                    </div>
+                  </div>
+                  <div className="flex w-full items-center justify-between gap-3 border-t border-current/20 pt-4">
+                    <span className="text-left text-sm font-medium leading-snug sm:text-base">{service.title}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  </div>
+                </Button>
+              );
+            })}
+          </div>
+
+          <div className="mx-auto mt-2 max-w-2xl text-center" aria-live="polite" aria-atomic="true">
+            <h3 className="font-display text-2xl text-foreground sm:text-3xl">{activeService.title}</h3>
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{activeService.summary}</p>
             <Link
-              key={s.slug}
               to="/services/$slug"
-              params={{ slug: s.slug }}
-              className="group flex flex-col gap-4 bg-background p-8 transition-colors hover:bg-beige"
+              params={{ slug: activeService.slug }}
+              className="mt-4 inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.16em] text-foreground underline-offset-4 hover:underline"
             >
-              <ServiceIcon name={s.icon} className="h-7 w-7 text-accent" />
-              <div>
-                <h3 className="font-display text-xl text-foreground">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
-              </div>
-              <div className="mt-auto inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.16em] text-foreground">
-                Learn more <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
+              Learn more <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-          ))}
+          </div>
+
+          <div className="mt-7 flex items-center justify-center gap-4" aria-label="Choose a service">
+            <Button type="button" variant="outline" size="icon" aria-label="Previous service" onClick={() => moveTo(activeIndex - 1)}>
+              <ArrowLeft />
+            </Button>
+            <div className="flex items-center gap-1" role="group" aria-label="Service cards">
+              {HOME_FOOTER_SERVICES.map((service, index) => (
+                <Button
+                  key={service.slug}
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Show ${service.title}`}
+                  aria-current={index === activeIndex ? "true" : undefined}
+                  onClick={() => moveTo(index)}
+                  className="h-7 w-7 rounded-full p-0"
+                >
+                  <span className={`h-2 w-2 rounded-full transition-all ${index === activeIndex ? "w-5 bg-accent" : "bg-border hover:bg-accent"}`} />
+                </Button>
+              ))}
+            </div>
+            <Button type="button" variant="outline" size="icon" aria-label="Next service" onClick={() => moveTo(activeIndex + 1)}>
+              <ArrowRight />
+            </Button>
+          </div>
         </div>
       </div>
     </section>

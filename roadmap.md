@@ -8,3 +8,4 @@
 - [x] Preserve testimonial duplication required for the marquee and verify reviewer business names.
 - [x] Verify the preview and commit the changes.
 - [x] Check build diagnostics; the available preview reports show successful builds.
+- [ ] Replace the homepage “What we do” grid with a responsive service flash-card carousel.
