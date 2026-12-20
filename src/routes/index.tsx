@@ -270,11 +270,11 @@ function ServicesGrid() {
             </Link>
           </div>
 
-          <div className="mt-7 flex items-center justify-center gap-4" aria-label="Choose a service">
-            <Button type="button" variant="outline" size="icon" aria-label="Previous service" onClick={() => moveTo(activeIndex - 1)}>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-4" aria-label="Choose a service">
+            <Button type="button" variant="outline" size="icon" aria-label="Previous service" onClick={() => moveTo(activeIndex - 1)} className="h-8 w-8 shrink-0 sm:h-10 sm:w-10">
               <ArrowLeft />
             </Button>
-            <div className="flex items-center gap-1" role="group" aria-label="Service cards">
+            <div className="flex min-w-0 items-center gap-0 sm:gap-1" role="group" aria-label="Service cards">
               {HOME_FOOTER_SERVICES.map((service, index) => (
                 <Button
                   key={service.slug}
@@ -284,13 +284,13 @@ function ServicesGrid() {
                   aria-label={`Show ${service.title}`}
                   aria-current={index === activeIndex ? "true" : undefined}
                   onClick={() => moveTo(index)}
-                  className="h-7 w-7 rounded-full p-0"
+                  className="h-4 w-4 shrink-0 rounded-full p-0 sm:h-7 sm:w-7"
                 >
                   <span className={`h-2 w-2 rounded-full transition-all ${index === activeIndex ? "w-5 bg-accent" : "bg-border hover:bg-accent"}`} />
                 </Button>
               ))}
             </div>
-            <Button type="button" variant="outline" size="icon" aria-label="Next service" onClick={() => moveTo(activeIndex + 1)}>
+            <Button type="button" variant="outline" size="icon" aria-label="Next service" onClick={() => moveTo(activeIndex + 1)} className="h-8 w-8 shrink-0 sm:h-10 sm:w-10">
               <ArrowRight />
             </Button>
           </div>
