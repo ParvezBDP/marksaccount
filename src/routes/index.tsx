@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Calculator, CheckCircle2, Quote, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Calculator, CheckCircle2, Quote, Sparkles, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -244,10 +244,15 @@ function ServicesGrid() {
                     <span>MARKS · SERVICE</span>
                     <span>{String(index + 1).padStart(2, "0")}</span>
                   </div>
-                  <div className="flex flex-1 items-center justify-center">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-full border border-current/20 bg-background/10 sm:h-28 sm:w-28">
-                      <ServiceIcon name={service.icon} className="h-10 w-10 text-accent sm:h-14 sm:w-14" />
+                  <div aria-hidden="true" className="relative flex flex-1 items-center justify-center">
+                    <div className="absolute h-32 w-32 rounded-full border border-accent/20 sm:h-44 sm:w-44" />
+                    <div className="absolute h-24 w-24 rounded-full border border-current/10 sm:h-36 sm:w-36" />
+                    <div className="absolute h-20 w-20 rotate-[-12deg] rounded-[26px] bg-accent/20 sm:h-28 sm:w-28 sm:rounded-[32px]" />
+                    <div className="relative flex h-20 w-20 items-center justify-center rounded-[24px] border border-accent/35 bg-background/70 shadow-[var(--shadow-card)] sm:h-24 sm:w-24 sm:rounded-[28px]">
+                      <div className="absolute inset-2 rounded-[18px] border border-accent/20 sm:rounded-[22px]" />
+                      <ServiceIcon name={service.icon} className="relative h-14 w-14 text-accent sm:h-[4.5rem] sm:w-[4.5rem]" />
                     </div>
+                    <Sparkles className="absolute right-[calc(50%-4.5rem)] top-[calc(50%-3.75rem)] h-5 w-5 text-accent/80 sm:h-6 sm:w-6" />
                   </div>
                   <div className="flex w-full items-center justify-between gap-3 border-t border-current/20 pt-4">
                     <span className="text-left text-sm font-medium leading-snug sm:text-base">{service.title}</span>
