@@ -250,7 +250,11 @@ function ServicesGrid() {
                     <div className="absolute h-20 w-20 rotate-[-12deg] rounded-[26px] bg-accent/20 sm:h-28 sm:w-28 sm:rounded-[32px]" />
                     <div className="relative flex h-20 w-20 items-center justify-center rounded-[24px] border border-accent/35 bg-background/70 shadow-[var(--shadow-card)] sm:h-24 sm:w-24 sm:rounded-[28px]">
                       <div className="absolute inset-2 rounded-[18px] border border-accent/20 sm:rounded-[22px]" />
-                      <ServiceIcon name={service.icon} className="relative h-14 w-14 text-accent sm:h-[4.5rem] sm:w-[4.5rem]" />
+                      <ServiceIcon
+                        name={service.icon}
+                        className="relative text-accent"
+                        style={{ width: "clamp(3.5rem, 7.5vw, 4.5rem)", height: "clamp(3.5rem, 7.5vw, 4.5rem)" }}
+                      />
                     </div>
                     <Sparkles className="absolute right-[calc(50%-4.5rem)] top-[calc(50%-3.75rem)] h-5 w-5 text-accent/80 sm:h-6 sm:w-6" />
                   </div>

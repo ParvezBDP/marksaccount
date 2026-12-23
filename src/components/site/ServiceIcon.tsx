@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Book, Building2, Calculator, FileCheck, Globe, IdCard, Landmark, Monitor, Receipt, ShieldCheck } from "lucide-react";
 
 const MAP = {
@@ -13,7 +14,7 @@ const MAP = {
   building: Building2,
 } as const;
 
-export function ServiceIcon({ name, className }: { name: string; className?: string }) {
+export function ServiceIcon({ name, className, style }: { name: string; className?: string; style?: CSSProperties }) {
   const Icon = MAP[name as keyof typeof MAP] ?? Monitor;
-  return <Icon className={className} />;
+  return <Icon className={className} style={style} />;
 }
